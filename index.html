@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiger Slider</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative; /* ensures ::before positions correctly */
+      background-color: #d2d2d2;
+      background-image:
+        repeating-linear-gradient(
+          to right, transparent 0 100px,
+          #25283b22 100px 101px
+        ),
+        repeating-linear-gradient(
+          to bottom, transparent 0 100px,
+          #25283b22 100px 101px
+        );
+      font-family: Arial, sans-serif;
+    }
+
+    body::before {
+      position: absolute;
+      width: min(1400px, 90vw);
+      top: 10%;
+      left: 50%;
+      height: 90%;
+      transform: translateX(-50%);
+      content: '';
+      background-image: url("images/bg.png");
+      background-size: 100%;
+      background-repeat: no-repeat;
+      background-position: top center;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .banner {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .slider {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .slider .item img {
+      max-width: 200px;
+      border-radius: 8px;
+    }
+
+    .content h1 {
+      margin-top: 2rem;
+      font-size: 2.5rem;
+      color: #25283b;
+    }
+
+    .author {
+      margin-top: 1rem;
+    }
+
+    .author h2 {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner">
+    <div class="slider" style="--quantity: 10">
+      <div class="item" style="--position: 1"><img src="image 1.jpeg" alt="Dragon illustration 1"></div>
+      <div class="item" style="--position: 2"><img src="image 2.jpeg" alt="Dragon illustration 2"></div>
+      <div class="item" style="--position: 3"><img src="image 3.jpeg" alt="Dragon illustration 3"></div>
+      <div class="item" style="--position: 4"><img src="image 4.jpeg" alt="Dragon illustration 4"></div>
+      <div class="item" style="--position: 5"><img src="image 5.jpeg" alt="Dragon illustration 5"></div>
+      <div class="item" style="--position: 6"><img src="image 6.jpeg" alt="Dragon illustration 6"></div>
+      <div class="item" style="--position: 7"><img src="image 7.jpeg" alt="Dragon illustration 7"></div>
+      <div class="item" style="--position: 8"><img src="image 8.jpeg" alt="Dragon illustration 8"></div>
+      <div class="item" style="--position: 9"><img src="image 9.jpeg" alt="Dragon illustration 9"></div>
+      <div class="item" style="--position: 10"><img src="image 10.jpeg" alt="Dragon illustration 10"></div>
+    </div>
+
+    <div class="content">
+      <h1 data-content="DREAM REALM">DREAM REALM</h1>
+      <div class="author">
+        <h2>YUME</h2>
+        <p><b>Web Design & Digital Showcase</b></p>
+        <p>THANK YOU!</p>
+      </div>
+      <div class="model"></div>
+    </div>
+  </div>
+</body>
+</html>
